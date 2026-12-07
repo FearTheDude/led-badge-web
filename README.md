@@ -6,6 +6,8 @@ Bespielt LED-Namensschilder mit CH58x-Controller direkt aus dem Browser – per 
 
 ![LED Badge WebApp per Bluetooth verbunden: LED-Vorschau, Speicherplätze M1–M8 als Tabs, Text mit Emoji-Leiste und Effekten](docs/screenshot-de.png)
 
+**Online starten:** [fearthedude.github.io/led-badge-web](https://fearthedude.github.io/led-badge-web/) – in Chrome oder Edge öffnen, Badge per Bluetooth oder USB verbinden, fertig.
+
 Das Protokoll wird beim Verbinden automatisch erkannt:
 
 | Badge-Typ | BLE-Dienst | Display | Protokoll |
@@ -29,7 +31,7 @@ Unter **Linux** braucht der USB-Zugriff eine udev-Regel, z. B. `/etc/udev/rules.
   ```powershell
   python -m http.server 8123
   ```
-- **Online:** den Ordner auf einen HTTPS-Webspace laden (z. B. GitHub Pages). Dann reicht ein Link, auch auf Android.
+- **Online:** [https://fearthedude.github.io/led-badge-web/](https://fearthedude.github.io/led-badge-web/) in Chrome oder Edge öffnen – nichts herunterladen, nichts installieren; Updates sind automatisch dabei. Alternativ den Ordner auf einen eigenen HTTPS-Webspace laden.
 - **iPhone/iPad:** Safari kann kein Web Bluetooth. Die App „Bluefy“ funktioniert.
 
 ## Funktionen
