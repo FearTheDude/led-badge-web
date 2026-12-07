@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de" data-led="red">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LED Badge</title>
+  <meta name="author" content="BeKroNet IT-Service">
+  <meta name="description" content="LED-Namensschild per Bluetooth oder USB direkt aus dem Browser bespielen.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23111'/%3E%3Cg fill='%23ff3b2f'%3E%3Ccircle cx='4' cy='5' r='1.3'/%3E%3Ccircle cx='8' cy='5' r='1.3'/%3E%3Ccircle cx='12' cy='5' r='1.3'/%3E%3Ccircle cx='4' cy='11' r='1.3'/%3E%3Ccircle cx='12' cy='11' r='1.3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <!-- Logo BeKroNet IT-Service (von bekronet.de, auf 72 px Höhe verkleinert) -->
+    <symbol id="logo-bekronet" viewBox="0 0 236 72"><image width="236" height="72" href="data:image/png;base64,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"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1>LED Badge</h1>
+    </div>
+    <a class="header-logo" href="https://bekronet.de" target="_blank" rel="noopener" data-i18n-title="footer.visit"><svg class="logo" viewBox="0 0 236 72" role="img" aria-label="BeKroNet"><use href="#logo-bekronet"/></svg></a>
+    <div class="conn">
+      <span id="connStatus" class="status" data-state="off"></span>
+      <div id="connPick" class="conn-pick">
+        <span class="muted" data-i18n="top.connectVia">Verbinden per</span>
+        <button id="btnConnect" class="btn primary" data-i18n-title="top.bleTitle">Bluetooth</button>
+        <button id="btnConnectUsb" class="btn primary" data-i18n-title="top.usbTitle">USB</button>
+      </div>
+      <button id="btnDisconnect" class="btn" hidden data-i18n="top.disconnect" data-i18n-title="top.disconnectTitle">Trennen</button>
+      <select id="uiLang" class="lang-select" data-i18n-title="top.language" data-i18n-aria-label="top.language"></select>
+    </div>
+  </header>
+
+  <div id="unsupported" class="banner warn" hidden data-i18n-html="top.unsupported"></div>
+
+  <main>
+    <!-- Vorschau -->
+    <section class="card preview-card">
+      <div class="card-head">
+        <h2 data-i18n="preview.title">Vorschau</h2>
+        <div class="preview-meta">
+          <span id="previewInfo" class="muted"></span>
+          <div id="previewSwitch" class="seg small" role="radiogroup" data-i18n-aria-label="preview.switch">
+            <button data-preview="slot" class="active" data-i18n-title="preview.slotTitle">M1</button>
+            <button data-preview="all" data-i18n-title="preview.allTitle">M1-8</button>
+          </div>
+        </div>
+      </div>
+      <div class="led-frame">
+        <canvas id="ledCanvas" data-i18n-aria-label="preview.canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- Speicherplätze als Tabs: Kopf = Mini-Vorschau, Inhalt = Text/Pixel + Anzeige des Speichers -->
+    <section class="card slot-card" id="slotCard">
+      <div class="card-head slot-head-row" id="slotHead">
+        <h2 id="slotTitle" data-i18n-title="slots.hint"></h2>
+        <div class="send-row">
+          <span id="sendMsg" class="muted"></span>
+          <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+          <span id="sendLabel" class="send-label" data-i18n="slots.send">Übertragen</span>
+          <button id="btnSendOne" class="btn" disabled data-i18n-title="slots.sendOneTitle">M1</button>
+          <button id="btnSend" class="btn primary" disabled></button>
+        </div>
+      </div>
+      <div id="slotBar" class="slot-bar" role="tablist" data-i18n-aria-label="slots.title"></div>
+      <div class="slot-panel" role="tabpanel">
+        <!-- Inhalt -->
+        <div class="slot-col">
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" data-tab="text" aria-selected="true" data-i18n="text.tab">Text</button>
+            <button class="tab" role="tab" data-tab="pixel" aria-selected="false" data-i18n="text.tabPixel">Pixel-Editor</button>
+          </div>
+
+          <div class="tab-panel" data-panel="text">
+            <label class="field">
+              <span data-i18n="text.label">Text</span>
+              <input id="textInput" type="text" autocomplete="off" spellcheck="false">
+            </label>
+            <div class="emoji-bar" id="emojiBar" role="toolbar" data-i18n-aria-label="text.emojiBar"></div>
+
+            <div class="row">
+              <label class="field grow">
+                <span data-i18n="text.font">Schriftart</span>
+                <select id="fontSelect">
+                  <!-- Optionen kommen aus js/fonts.js (app.js) -->
+                </select>
+              </label>
+            </div>
+
+            <div id="sysFontOpts" class="sub-opts">
+              <div class="row">
+                <label class="field">
+                  <span><span data-i18n="text.spacing">Zeichenabstand</span> <output id="spacingOut">1</output></span>
+                  <input id="spacingInput" type="range" min="0" max="4" value="1">
+                </label>
+                <label class="field">
+                  <span><span data-i18n="text.offset">Vertikal</span> <output id="offsetOut">0</output></span>
+                  <input id="offsetInput" type="range" min="-4" max="4" value="0">
+                </label>
+              </div>
+              <label class="check"><input id="boldInput" type="checkbox"> <span data-i18n="text.bold">Fett</span></label>
+            </div>
+
+            <div class="row actions">
+              <button id="btnToEditor" class="btn" data-i18n="text.toEditor">Im Pixel-Editor nachbearbeiten</button>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="pixel" hidden>
+            <p class="hint" data-i18n="editor.hint">Klicken oder ziehen, um LEDs ein- und auszuschalten. Rechtsklick löscht.</p>
+            <div class="editor-wrap">
+              <canvas id="editorCanvas"></canvas>
+            </div>
+            <div class="row toolbar">
+              <label class="field narrow">
+                <span data-i18n="editor.width">Breite (Spalten)</span>
+                <input id="editorWidth" type="number" min="6" max="2000" step="1" value="48">
+              </label>
+              <button id="btnShiftL" class="btn icon" data-i18n-title="editor.left">←</button>
+              <button id="btnShiftR" class="btn icon" data-i18n-title="editor.right">→</button>
+              <button id="btnShiftU" class="btn icon" data-i18n-title="editor.up">↑</button>
+              <button id="btnShiftD" class="btn icon" data-i18n-title="editor.down">↓</button>
+              <button id="btnInvert" class="btn" data-i18n="editor.invert">Invertieren</button>
+              <button id="btnClear" class="btn" data-i18n="editor.clear">Leeren</button>
+            </div>
+            <div class="row toolbar">
+              <label class="btn file-btn">
+                <span data-i18n="editor.import">Bild importieren …</span>
+                <input id="imageInput" type="file" accept="image/*" hidden>
+              </label>
+              <label class="check"><input id="imgInvert" type="checkbox"> <span data-i18n="editor.imgInvert">Bild invertieren</span></label>
+              <label class="field narrow">
+                <span><span data-i18n="editor.threshold">Schwelle</span> <output id="imgThrOut">50</output> %</span>
+                <input id="imgThr" type="range" min="5" max="95" value="50">
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Anzeige -->
+        <div class="slot-col">
+          <h3 data-i18n="display.title">Anzeige</h3>
+          <div class="field">
+            <span data-i18n="display.effect">Effekt</span>
+            <div id="modeGroup" class="seg" role="radiogroup"></div>
+          </div>
+          <label class="check" id="centerWrap"><input id="centerInput" type="checkbox" checked> <span data-i18n="display.center">Kurzen Text mittig anzeigen</span></label>
+          <div class="row" id="wangOpts">
+            <label class="check"><input id="flashInput" type="checkbox"> <span data-i18n="display.flash">Blinken</span></label>
+            <label class="check"><input id="marqueeInput" type="checkbox"> <span data-i18n="display.marquee">Rahmen-Lauflicht</span></label>
+          </div>
+          <label class="field">
+            <span><span data-i18n="display.speed">Geschwindigkeit</span> <output id="speedOut">4</output> / 8</span>
+            <input id="speedInput" type="range" min="1" max="8" value="4">
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Badge (gilt für alle Speicher) -->
+      <section class="card">
+        <h2 data-i18n="badge.title">Badge</h2>
+        <label class="field">
+          <span><span data-i18n="badge.brightness">Helligkeit</span> <output id="brightOut">100 %</output></span>
+          <input id="brightInput" type="range" min="1" max="4" value="4">
+        </label>
+        <div class="field">
+          <span data-i18n="badge.color">Display-Farbe (das Badge meldet sie nicht – bitte passend zu deinem Gerät wählen)</span>
+          <div id="colorGroup" class="color-pick" role="radiogroup" data-i18n-aria-label="badge.colorAria"></div>
+        </div>
+        <p id="liveHint" class="hint" data-i18n="badge.liveHint">Helligkeit und Geschwindigkeit werden bei bestehender Verbindung sofort übernommen.</p>
+
+        <details class="more">
+          <summary data-i18n="badge.settings">Badge-Einstellungen</summary>
+          <label class="field">
+            <span data-i18n="badge.type">Badge-Typ (wird beim Verbinden automatisch erkannt)</span>
+            <select id="protocolSelect"></select>
+          </label>
+          <label class="field narrow">
+            <span data-i18n="badge.width">Displaybreite (für die Vorschau)</span>
+            <input id="displayWidth" type="number" min="12" max="192" step="1" value="44">
+          </label>
+          <label class="check"><input id="showAllDevices" type="checkbox"> <span data-i18n="badge.showAll">Beim Verbinden alle Bluetooth- bzw. USB-Geräte anzeigen</span></label>
+        </details>
+      </section>
+
+      <!-- Schnellsteuerung -->
+      <section class="card" id="quickCard">
+        <h2 data-i18n="quick.title">Schnellsteuerung</h2>
+        <div class="row">
+          <button id="btnOn" class="btn needs-conn" disabled data-i18n="quick.on">Display an</button>
+          <button id="btnOff" class="btn needs-conn" disabled data-i18n="quick.off">Display aus</button>
+        </div>
+        <div class="field">
+          <span data-i18n="quick.anims">Eingebaute Animationen</span>
+          <div class="anim-grid">
+            <button class="btn needs-conn" data-anim="1" disabled data-i18n="anim.n1" data-i18n-title="anim.t1">1 Blätter</button>
+            <button class="btn needs-conn" data-anim="2" disabled data-i18n="anim.n2" data-i18n-title="anim.t2">2 Herzen</button>
+            <button class="btn needs-conn" data-anim="3" disabled data-i18n="anim.n3" data-i18n-title="anim.t3">3 Prost</button>
+            <button class="btn needs-conn" data-anim="4" disabled data-i18n="anim.n4" data-i18n-title="anim.t4">4 Come</button>
+            <button class="btn needs-conn" data-anim="5" disabled data-i18n="anim.n5" data-i18n-title="anim.t5">5 Puls</button>
+            <button class="btn needs-conn" data-anim="6" disabled data-i18n="anim.n6" data-i18n-title="anim.t6">6 Dollar</button>
+            <button class="btn needs-conn" data-anim="7" disabled data-i18n="anim.n7" data-i18n-title="anim.t7">7 Fische</button>
+            <button class="btn needs-conn" data-anim="8" disabled data-i18n="anim.n8" data-i18n-title="anim.t8">8 Tier</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Favoriten -->
+      <section class="card">
+        <h2 data-i18n="fav.title">Favoriten</h2>
+        <div class="row">
+          <input id="favName" type="text" data-i18n-placeholder="fav.name" class="grow">
+          <button id="btnSaveFav" class="btn" data-i18n="fav.save">Speichern</button>
+        </div>
+        <ul id="favList" class="fav-list"></ul>
+        <p id="favEmpty" class="hint" data-i18n="fav.empty">Noch keine Favoriten gespeichert. Favoriten bleiben in diesem Browser erhalten.</p>
+      </section>
+    </div>
+
+    <details class="card log-card" id="logCard">
+      <summary data-i18n="log.title">Protokoll &amp; Diagnose</summary>
+      <div class="row log-actions">
+        <button id="btnCopyLog" class="btn" data-i18n="log.copy">Protokoll kopieren</button>
+        <span id="copyMsg" class="muted"></span>
+      </div>
+      <pre id="log"></pre>
+    </details>
+  </main>
+
+  <footer>
+    <div class="footer-author">
+      <a class="footer-logo" href="https://bekronet.de" target="_blank" rel="noopener" data-i18n-title="footer.visit"><svg class="logo" viewBox="0 0 236 72" role="img" aria-label="BeKroNet"><use href="#logo-bekronet"/></svg></a>
+      <div class="footer-lines">
+        <span>BeKroNet IT-Service</span>
+        <a href="https://bekronet.de" target="_blank" rel="noopener"><span data-i18n="footer.contact">Kontakt und Lizenzanfragen</span>: bekronet.de</a>
+      </div>
+    </div>
+    <div class="footer-lines footer-info">
+      <span data-i18n="footer.device">LED-Namensschild · Bluetooth LE + USB-HID 0416:5020 · Web Bluetooth/WebHID (Chrome/Edge)</span>
+      <span data-i18n="footer.license">Nicht-kommerziell frei nutzbar (PolyForm Noncommercial 1.0.0)</span>
+    </div>
+  </footer>
+
+  <script src="i18n/i18n.js"></script>
+  <script src="i18n/de.js"></script>
+  <script src="i18n/en.js"></script>
+  <script src="js/aes.js"></script>
+
+  <script src="js/font.js"></script>
+  <script src="js/fonts.js"></script>
+  <script src="js/emoji.js"></script>
+  <script src="js/bitmap.js"></script>
+  <script src="js/protocols.js"></script>
+  <script src="js/badge-ble.js"></script>
+  <script src="js/badge-usb.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

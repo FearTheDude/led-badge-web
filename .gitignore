@@ -1,0 +1,18 @@
+# Quelldateien der Fonts (Original-TTF/ZIP; die App braucht nur js/fonts.js)
+fonts/
+
+# Lokale Einstellungen von Werkzeugen
+.claude/
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+
+# Betriebssystem
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Node (falls Werkzeuge mit Abhängigkeiten dazukommen)
+node_modules/
