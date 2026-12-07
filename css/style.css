@@ -81,13 +81,25 @@ a { color: var(--accent); }
 .topbar > .brand { grid-area: brand; }
 .topbar > .header-logo { grid-area: logo; }
 .topbar > .conn { grid-area: conn; justify-self: end; }
-@media (max-width: 760px) {
-  /* zu schmal für echte Mitte: Logo links vor den Titel */
+.topbar h1, .status, .conn-pick .muted { white-space: nowrap; }
+@media (max-width: 1040px) {
+  /* zu schmal für echte Mitte (Status, Verbinden-Knöpfe und Sprachauswahl brauchen ihre volle Breite):
+     Logo links vor den Titel */
   .topbar { grid-template-columns: auto 1fr auto; grid-template-areas: "logo brand conn"; }
 }
-@media (max-width: 520px) {
+@media (max-width: 900px) { .conn-pick .muted { display: none; } }
+@media (max-width: 680px) {
+  /* zweizeilig: oben Logo und Titel, darunter Status links, Knöpfe und Sprache rechts */
   .topbar { grid-template-columns: auto 1fr; grid-template-areas: "logo brand" "conn conn"; gap: 10px; }
-  .topbar > .conn { justify-self: stretch; justify-content: space-between; }
+  .topbar > .conn { justify-self: stretch; flex-wrap: wrap; row-gap: 8px; }
+  .topbar > .conn .status { margin-right: auto; }
+}
+@media (max-width: 420px) {
+  /* Status, Bluetooth, USB und Sprache noch in einer Zeile */
+  .topbar > .conn { gap: 6px; }
+  .conn-pick { gap: 4px; }
+  .conn-pick .btn { padding: 7px 9px; }
+  .lang-select { padding: 6px 4px; }
 }
 .brand-dot {
   width: 14px; height: 14px; border-radius: 50%;
@@ -95,7 +107,6 @@ a { color: var(--accent); }
 }
 .conn-pick { display: flex; align-items: center; gap: 6px; }
 .conn-pick .btn { padding: 7px 12px; }
-@media (max-width: 520px) { .conn-pick .muted { display: none; } }
 .conn { display: flex; align-items: center; gap: 10px; }
 .lang-select { width: auto; padding: 6px 8px; font-size: 13px; }
 
